@@ -39,7 +39,9 @@ from werkzeug.utils import secure_filename
 BASE_DIR = Path(__file__).resolve().parent.parent
 IMAGES_DIR = BASE_DIR / "images"
 ADMIN_DIR = Path(__file__).resolve().parent
-ENV_FILE = BASE_DIR / ".env"
+# Secrets live OUTSIDE the web root: nginx serves BASE_DIR live, and a .env
+# there was publicly downloadable until 30 Sep 2026. Never move it back.
+ENV_FILE = Path(os.environ.get("PBG_ADMIN_ENV_FILE", "/etc/pbg-admin/pbg-admin.env"))
 
 # Load .env file
 if ENV_FILE.exists():
