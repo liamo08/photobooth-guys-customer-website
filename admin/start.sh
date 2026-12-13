@@ -5,4 +5,5 @@ exec "/opt/photobooth guys website/admin/venv/bin/gunicorn" \
     --workers 1 \
     --threads 2 \
     --timeout 120 \
+    --no-control-socket \
     app:app

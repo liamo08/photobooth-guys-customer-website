@@ -13,3 +13,11 @@ admin/spam.json
 admin/backups/
 
 .env.*
+
+# Media-library uploads and code backups stay out of the public repo
+images/media/*
+!images/media/gemini_generated_image_5u188v5u188v5u18.png
+!images/media/gemini_generated_image_fa1owzfa1owzfa1o.png
+!images/media/gemini_generated_image_sx10idsx10idsx10.png
+!images/media/gemini_generated_image_th9cvsth9cvsth9c.png
+*.bak.*

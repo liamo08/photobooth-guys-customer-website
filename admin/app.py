@@ -1494,6 +1494,8 @@ def save_enquiry(data):
         "booth_type": data.get("booth_type", "").strip(),
         "venue": data.get("venue", "").strip(),
         "venue_full_address": data.get("venue_full_address", "").strip(),
+        # False only when the customer ticked "I don't know the venue yet"
+        "venue_known": data.get("venue_known") is not False,
         "partner_name": data.get("partner_name", "").strip(),
         "found_us": data.get("found_us", "").strip(),
         "message": data.get("message", "").strip(),
@@ -1607,6 +1609,7 @@ def send_enquiry_email(enquiry):
             "Phone Number": enquiry.get("phone", ""),
             "Event Date": enquiry.get("event_date", ""),
             "Venue": enquiry.get("venue_full_address") or enquiry.get("venue", ""),
+            "Venue Known": enquiry.get("venue_known", True),
             "Booking Type": enquiry.get("event_type", ""),
             "Product": enquiry.get("booth_type", ""),
             "Message": enquiry.get("message", ""),
